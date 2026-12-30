@@ -1,0 +1,27 @@
+partdown 3
+part "Check valve base" {
+  material "Acetal" (density: 1410 kg/m3)
+  color "#4b6a8a"
+  made by machine
+  // why: wet air runs back into algae meant for eating, so this is food-grade acetal and never printed resin.
+  // Air comes down through the flap into this half. Water pushing back up is meant to shut the flap.
+  param socket_d = 6.1 mm in 6..6.3 mm "Tube socket"
+  param wide = 24 mm in 23..26 mm "Flange"
+  sketch stem_plan on xy { stem = circle(d: 14 mm) }
+  stem = extrude(stem_plan, 9 mm)
+  sketch flange_plan on xy(8 mm) { flange = circle(d: wide) }
+  flange = extrude(flange_plan, 9 mm)
+  sketch room_plan on flange.end { room = circle(d: 9.4 mm) }
+  // The flap swings down into this space.
+  room = cut(room_plan, depth: 5 mm)
+  bore = hole(flange.end, at: [0, 0], d: 3 mm)
+  socket = hole(stem.start, at: [0, 0], d: socket_d, depth: 10 mm)
+  sketch groove_half on xz { groove = rect(0.8 mm, 1.2 mm, center: [3.4 mm, 5 mm]) }
+  groove = cut(groove_half, axis: y)
+  screws = hole(flange.end, at: ring(center: [0, 0], d: 18 mm, count: 3), thread: "M2.5", depth: 7 mm)
+  soft = chamfer(edges(stem.start, stem.sides), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame socket_floor = place(origin: [0, 0, 10 mm], z: [0, 0, 1])
+  frame seal = place(origin: [0, 0, 5 mm], z: [0, 0, 1])
+  frame top = place(origin: [0, 0, 17 mm], z: [0, 0, 1])
+}

@@ -1,0 +1,59 @@
+{
+ "title": "Carried full",
+ "format": "5.159",
+ "target": 3,
+ "maxDeflection": "4 mm",
+ "body": "body",
+ "inputs": [
+  "(culture.mass + liner.mass + cover.mass + strainer.mass + hatch.mass) * 1.15",
+  "1.5"
+ ],
+ "partMaterial": "ABS-like resin",
+ "madeFor": {
+  "loads": "source=d87s5bh2166136261;axis=z;parts=003x6,1,1 3iv3f,1,0 3rh7g,1,1 4iqq6,1,1 5umna,1,1 8xgat,1,1 9qu36,1,0 bf11t,1,0 bmhp0,1,0 ctrdl,1,1 czyni,7,0 e8gdj,1,0 ew7kc,1,0 f4u0o,2,2 fovuw,1,1 gm69q,1,0 ji1jz,2,0 krhhw,1,0 ky7rv,1,0 n29t7,1,0 nyyvh,1,0 oeqjy,1,0 pa468,2,0 pzt1o,2,0 ru5mw,5,0 sd868,1,0 v79f6,1,1 y1m4h,2,0;003x6:contact=-161,161,-89,-57 -134,226,69,75 0,178,17,178;3rh7g:contact=-161,161,-144.4,144.4 -134,226,-114.4,114.4 0,178,11,161;4iqq6:contact=-161,161,-161,161 -134,226,-132.5,132.5 0,178,8,178;5umna:contact=-161,161,-132.5,132.5 -134,226,-119,43 0,178,173,178;8xgat:contact=-161,161,-130,130 -134,226,130.5,140.5 0,178,19,111;ctrdl:contact=-161,161,-128,125 -134,226,92,98 0,178,17,178;f4u0o:contact=-161,161,-134,120,-120,134 -134,226,126.5,126.5,144.5,144.5 0,178,14,14,86,86;fovuw:contact=-161,161,-69.5,-50.5 -134,226,5.5,81.5 0,178,26,178;v79f6:contact=-161,161,-113,113 -134,226,-99.5,23.5 0,178,173.8,178;(culture.mass + liner.mass + cover.mass + strainer.mass + hatch.mass) * 1.15 @ culture.mass:g1:9242.476 liner.mass:g1:736.5337 cover.mass:g1:358.6019 strainer.mass:g1:447.0107 hatch.mass:g1:413.984 @ (culture.mass+liner.mass+cover.mass+strainer.mass+hatch.mass)*1.15=12878.4;1.5 @  @ 1.5=1.5;4iqq6:layout=86100,0,0,0,108,322,360,178;3rh7g:layout=66100,0,0,0,86,322,360,178;3iv3f:layout=86100,0,0,0,208,322,360,178;5umna:layout=42900,0,0,-38,193.5,322,360,178;ew7kc:layout=44800,0,0,-38,215.5,322,360,178;making=83jzuj;weighed=hjxenh,qhhciq 1j962qj,qhhciq tffg4i,qhhciq 1pk4ulz,qhhciq 1p3jv7b,qhhciq;#=100vyq1",
+  "touches": "0=0;1=0;2=1;2:4iqq6=1",
+  "strength": "formed=",
+  "answer": "source=d87s5bh2166136261;axis=z;solid=2990655591;strength=4083444532;up=[0,0,1];asked=731758059;seconds=47",
+  "edges": "kipy9t=x -160~-125 -160~160 near min:-160 max:160,y -60~60 -133~225 near min:-133 max:225;uvah65=x 125~160 -160~160 near max:160 min:-160,y -60~60 -133~225 near min:-133 max:225"
+ },
+ "partBox": [
+  [-161,-134,0],
+  [161,226,178]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Left hand",
+   "faces": [
+    "block flat [0,0,-1] from [-160,-133,0] to [160,225,0] 0t7z-lpm3-100-@lbxk"
+   ],
+   "between": {
+    "x": ["-160 mm","-125 mm"],
+    "y": ["-60 mm","60 mm"]
+   }
+  },
+  {
+   "name": "Right hand",
+   "faces": [
+    "block flat [0,0,-1] from [-160,-133,0] to [160,225,0] 0t7z-lpm3-100-@lbxk"
+   ],
+   "between": {
+    "x": ["125 mm","160 mm"],
+    "y": ["-60 mm","60 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Full liner, jolted",
+   "faces": [
+    "pad flat [0,0,1] from [-115,-86,8] to [115,-74,8] 0t7z-kx01-100-536m-cng9-@9q81",
+    "pad flat [0,0,1] from [-115,-6,8] to [115,6,8] 0t7z-nq4e-100-7tt0-cng9-@9q81",
+    "pad flat [0,0,1] from [-115,74,8] to [115,86,8] 0t7z-b6gb-100-536m-7tt0-@9q81"
+   ],
+   "force": [0,0,"-192.232627 N"]
+  }
+ ]
+}

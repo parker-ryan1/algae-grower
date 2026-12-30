@@ -1,0 +1,17 @@
+partdown 3
+part "Bubble tube" {
+  material "304 stainless"
+  color "#aeb4b8"
+  made by bend then weld then drill
+  param holes: count = 10 in 6..16 "Number of bubble holes"
+  // Runs along the back of the floor, to stir the whole liner. z = 0 is the top of the lid.
+  tube = tube(along: [[0, 0, 26 mm], [0, 0, -193 mm], [250 mm, 0, -193 mm]], d: 6 mm, bend: 15 mm)
+  bore = cut(along: [[0, 0, 27 mm], [0, 0, -193 mm], [248 mm, 0, -193 mm]], d: 4 mm, bend: 15 mm)
+  // They face the front, so that grit does not settle in them.
+  frame bubble_side = place(origin: [0, -3 mm, -193 mm], z: [0, -1, 0])
+  bubble_holes = hole(bubble_side, at: row(from: [20 mm, 0], to: [235 mm, 0], count: holes), d: 1 mm, depth: 3 mm)
+  frame break_side = place(origin: [0, -3 mm, -22 mm], z: [0, -1, 0])
+  siphon_break = hole(break_side, at: [0, 0], d: 0.5 mm, depth: 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame tip = place(origin: [0, 0, 26 mm], z: [0, 0, 1])
+}

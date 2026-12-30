@@ -1,0 +1,69 @@
+partdown 3
+part "One-piece body" {
+  use light = part("light_panel.part")
+  material "ABS-like resin" (density: 1150 kg/m3, modulus: 1.6 GPa, yield: 35 MPa)
+  color "#7f9c86"
+  made by print(process: "SLA")
+  or made by print(process: "SLS"), material "PA12"
+  // why: it has to fit a 330 x 185 x 400 mm printer in one piece, lying on its back.
+  param width = 322 mm in 318..326 mm "Width"
+  param tall = 178 mm in 170..181 mm "Height"
+  param wall = 4 mm in 3.5..6 mm "Wall"
+  let front_y = -134 mm
+  let back_y = 226 mm
+  let mid_y = (front_y + back_y) / 2
+  let long = back_y - front_y
+  let in_x = width / 2 - wall
+  let pads = 4 mm
+  sketch plan on xy { outline = rect(width, long, center: [0, mid_y], corner: 26 mm) }
+  block = extrude(plan, tall)
+  // One open tub, which also catches drips from the liner.
+  sketch hollow_plan on block.top { outline = rect(width - 2 * wall, long - 2 * wall, center: [0, mid_y], corner: 22 mm) }
+  hollow = cut(hollow_plan, depth: tall - wall)
+  // The front dips so the green shows, but stays high enough to hold the whole tank if the liner leaks.
+  param spill = 112 mm in 108..125 mm "Leak wall"
+  sketch view_plan on xz(100 mm) { gap = rect(236 mm, 200 mm, center: [0, spill + 100 mm], corner: 46 mm) }
+  view = cut(view_plan, depth: -front_y - 60 mm, from: -60 mm)
+  // These pads and the low ring around them hold the liner in place, clear of any drips.
+  sketch pad_plan on hollow.floor { pads = repeat(rect(230 mm, 12 mm), at: [[0, -80 mm], [0, 0], [0, 80 mm]]) }
+  pad = extrude(pad_plan, pads)
+  sketch ring_plan on hollow.floor {
+    around = rect(292 mm, 232 mm, corner: 25 mm) - rect(284 mm, 224 mm, corner: 21 mm)
+    gaps = repeat(rect(120 mm, 300 mm), at: [[0, 0]]) + rect(400 mm, 100 mm)
+    ring = around - gaps
+  }
+  ring = extrude(ring_plan, 14 mm)
+  // The light panel drops into these side slots from above. It stays outside the liner.
+  // why: soft foam pads fill the slots, so the warm panel never touches the print.
+  param cushion = 4 mm in 3..4 mm "Foam pad around the light"
+  let slot_y = 126.5 mm
+  let slot_t = light.t + 2 * cushion
+  let pad_foot = cushion + 1 mm
+  let rib_x = light.width / 2 - 7 mm
+  sketch rib_plan on hollow.floor {
+    front_ribs = rect(in_x + 1 mm - rib_x, 3 mm, center: [(in_x + 1 mm + rib_x) / 2, slot_y - 1.5 mm])
+    back_ribs = rect(in_x + 1 mm - rib_x, 3 mm, center: [(in_x + 1 mm + rib_x) / 2, slot_y + slot_t + 1.5 mm])
+    side = front_ribs + back_ribs
+    both = side + mirror(side, across: y)
+  }
+  // why: they stop below the top of the light, so fingers can lift it out.
+  ribs = extrude(rib_plan, light.height - 7 mm)
+  sketch step_plan on hollow.floor { steps = repeat(rect(24 mm, slot_t + 2 mm), at: [[-rib_x - 10 mm, slot_y + slot_t / 2], [rib_x + 10 mm, slot_y + slot_t / 2]]) }
+  steps = extrude(step_plan, 10 mm)
+  // why: this shelf stiffens the back of the tub. The pump stands on a shelf of its own, off this print.
+  let shelf_top = 170 mm
+  sketch shelf_plan on xy(shelf_top) { shelf = rect(width - 2 * wall + 2 mm, 78 mm, center: [0, back_y - wall - 38 mm]) & rect(width - 1 mm, long - 1 mm, center: [0, mid_y], corner: 25.5 mm) }
+  shelf = extrude(shelf_plan, 4 mm, down: true)
+  // Warm air from the light leaves here, above the height a leak should reach. The slots nearest the back also stop suction while it prints.
+  sketch vent_plan on yz { vents = repeat(slot(from: [0, spill + 3.5 mm], to: [0, 159 mm], width: 7 mm), at: [[212 mm - 26 mm, 0], [172 mm, 0], [158 mm, 0], [200 mm, 0], [146 mm, 0]]) }
+  vents = cut(vent_plan)
+  sketch shelf_vent_plan on shelf.start { slots = repeat(slot(from: [0, 0], to: [22 mm, 0], width: 7 mm), at: [[0, 206 mm], [0, 190 mm]]) }
+  shelf_vents = cut(shelf_vent_plan, depth: 5 mm)
+  soft_foot = chamfer(edges(block.bottom, block.sides), 1 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame liner_seat = place(origin: [0, 0, wall + pads], z: [0, 0, 1])
+  frame light_seat = place(origin: [0, slot_y + slot_t - cushion, wall + 10 mm + pad_foot], z: [0, 0, 1])
+  frame pad_right = place(origin: [light.width / 2, slot_y + slot_t / 2, wall + 10 mm], z: [0, 0, 1])
+  frame pad_left = place(origin: [-light.width / 2, slot_y + slot_t / 2, wall + 10 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(block.back, at: [0, 0])
+}

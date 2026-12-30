@@ -1,0 +1,761 @@
+{
+ "title": "Build it",
+ "about": "Print the body, buy the liner, set it up",
+ "show": "build",
+ "format": "4.159",
+ "flexible": [
+  "culture",
+  "cloth",
+  "powder",
+  "rings",
+  "lift_ring",
+  "light_pads",
+  "valve_flaps",
+  "tube_seals",
+  "stem_seal",
+  "plug_seals"
+ ],
+ "tools": [
+  "Tape measure",
+  "Scissors",
+  "Gloves and eye protection",
+  "Food-grade jug, 2 L",
+  "2 mm and 1.5 mm hex keys",
+  "Hole punches, 3 and 4 mm",
+  "Sharp knife and steel ruler",
+  "Drill and level, for the shelf"
+ ],
+ "buy": [
+  {
+   "name": "{material}",
+   "parts": [
+    "body.part"
+   ],
+   "note": "About {parts.mass as mass} in all, for: {parts}. Buy at least half as much again for supports and a failed print. Pick a tough grade.",
+   "inputs": [
+    "material = ABS-like resin"
+   ]
+  },
+  {
+   "name": "Non-flammable resin cleaner that suits your resin",
+   "note": "Only if you wash the body at home. A bath this large takes about 25 L, so do not use alcohol for it."
+  },
+  {
+   "name": "Waterproof tray, at least 400 x 450 mm inside and 80 mm deep",
+   "count": 1,
+   "note": "The body stands in it. It is a second catch for splashes, or if the body itself cracks. It should hold at least 10 L with the body standing in it."
+  },
+  {
+   "name": "Solid GN 1/4 food pan, 304 stainless, 40 mm deep",
+   "count": 1,
+   "note": "Same rim as the strainer, but with no holes. It catches the stale water before each harvest."
+  },
+  {
+   "name": "Air filter, 0.2 micron, water-repelling, for 4 mm hose",
+   "count": 2,
+   "note": "One in each air line. Buy a few spares."
+  },
+  {
+   "name": "Silicone air hose, 4 mm bore, 6 mm outside, food grade",
+   "note": "About 2.5 m, to reach from the pump on its shelf to the T-pieces, the check valve and the tap. Check that it fits tightly on the pump's outlets. If not, use a short piece of the size its maker names and a food-grade reducer."
+  },
+  {
+   "name": "T-pieces for 4 mm air hose, food-grade plastic",
+   "count": 2,
+   "note": "They join the pump's two outlets, then split the air again. Shutting the tap then still leaves the air a way out."
+  },
+  {
+   "name": "GFCI (RCD) outlet or plug adapter",
+   "count": 2,
+   "note": "One by the tank and one by the dryer and grinder, if those outlets do not have it."
+  },
+  {
+   "name": "pH meter with buffer solutions",
+   "count": 1,
+   "note": "Reads to 0.1. Check it against the buffers each week."
+  },
+  {
+   "name": "Stainless probe thermometer, food grade, no glass",
+   "count": 1
+  },
+  {
+   "name": "Microscope, 100x or more, with slides",
+   "count": 1,
+   "note": "To look for other algae before each harvest."
+  },
+  {
+   "name": "Ready-mixed food-grade spirulina medium",
+   "note": "Enough for 9 L, plus top-ups, with a food-grade label and a dose. Never weigh out trace metals such as copper or zinc at home. Too much can end up in the algae."
+  },
+  {
+   "name": "Food-safe sanitizer that is safe on acrylic"
+  },
+  {
+   "name": "Soft sponge and a long pipe brush, for this tank only",
+   "note": "The brush should fit a 16 mm bore and bend."
+  },
+  {
+   "name": "Food-grade silicone sheet, 1 mm thick, about 150 x 150 mm",
+   "note": "For the two valve flaps. About 60 x 60 mm is enough."
+  },
+  {
+   "name": "Closed-cell silicone foam sheet, 4 to 5 mm thick, rated for 150 °C or more",
+   "note": "For the two light pads. About 200 x 150 mm, with some to spare."
+  },
+  {
+   "name": "Dust mask and cable detector",
+   "note": "For drilling the shelf holes."
+  },
+  {
+   "name": "Cable clips and labels",
+   "note": "Clip cords and hoses to the wall. Label the jars and bottles."
+  },
+  {
+   "name": "Food-grade silicone grease",
+   "note": "For the tap plug and O-rings."
+  },
+  {
+   "name": "Stick-on temperature labels or a contact thermometer",
+   "note": "To check the light, up to at least 70 °C."
+  }
+ ],
+ "before": [
+  {
+   "title": "Buy the liner, strainer, light, pump and shelf",
+   "note": "Before you buy, know that this size makes very little powder, about 3 g a harvest. A lab test can use up 50 to 100 g, so plan on about 57 to 114 harvests before anyone eats any.\nMeasure the liner, strainer and light before you print or order anything. Makers vary by a few millimeters.\nLiner: 325 x 265 mm at the rim, {liner.deep as length} deep, about 280 x 220 mm at its base.\nStrainer: 265 x 162 mm at the rim, 240 x 137 mm below it.\nLight: {light.width as length} x {light.height as length} x {light.t as length}. Measure it with its wire legs off. The slots leave 4 mm round it for the foam pads.\nPump: Active Aqua AAPA7.8L, about 165 x 95 x 70 mm. It plugs into a 120 V outlet and has no battery. Its size does not change the print.\nLook for the ETL mark on the pump itself, and look up its number in Intertek's online directory. Do not use it without both.\nAsk its maker, Hydrofarm, whether it may run day and night. Its instructions do not say.\nShelf: steel, at least {pump_shelf.wide as length} x {pump_shelf.deep as length}, with a raised edge on the front and both ends, rated for 10 kg or more. If its ends are open, bolt a stop on each.\nChoose the outlet and the wall before you buy, as the shelf step says.\nIf your liner, strainer or light differs, change the sizes here first.",
+   "do": {
+    "tool": "tape_measure",
+    "scrap": [
+     "325 mm",
+     "265 mm",
+     "18 mm",
+     "plywood"
+    ],
+    "does": "nothing",
+    "on": "all"
+   }
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "body.part"
+   ],
+   "inputs": [
+    "method = SLA print"
+   ],
+   "steps": [
+    {
+     "title": "Print the body in one piece",
+     "note": "Lay it on its back wall, straight on the build plate. It fills nearly all of a 330 x 185 mm plate and stands {body.ysize as length} tall.\nSupport the front wall, the light slots and the low ring. Keep the slots by the back wall open, so it does not grip the film like a cup.\nPrint it solid, not hollowed. Wear nitrile gloves and eye protection, with a window open or a fan running.\nA fab shop can print it instead, in SLS nylon (PA12). That needs no alcohol wash.\nPrinted nylon can seep, so ask them to seal it watertight, inside and out.",
+     "do": "printer_3d"
+    },
+    {
+     "title": "Wash and cure it fully",
+     "note": "Best left to a fab shop, since the piece is so large. Never wash it in an open tub of alcohol. The vapor can catch fire.\nAt home, use a non-flammable cleaner that suits your resin, with gloves, eye protection and moving air.\nLet it dry fully before the UV lamp. Turn it to cure every side, also inside.\nTake used cleaner and resin scraps to hazardous waste. Never pour them down a drain.\nThe algae must never touch this piece, even when cured.",
+     "do": [
+      "bath",
+      "uv_lamp"
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "check_valve.part",
+    "valve_top.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the check valve halves turned",
+     "note": "Two of each, in food-grade acetal, never printed resin. The two faces that meet the flap must be flat and free of scratches.",
+     "do": [
+      {
+       "tool": "cnc_lathe"
+      },
+      {
+       "tool": "tap",
+       "on": "check_valve.part.screws"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "air_tap.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the tap body milled",
+     "note": "Food-grade acetal, never printed resin. Ream the cross bore to {air_tap.plug_d as length}, smooth.",
+     "do": {
+      "tool": "cnc_mill"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tap_handle.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the tap plug milled",
+     "note": "Food-grade acetal, never printed resin, in one piece with its handle. The plug is 0.05 mm smaller than its bore.\nDeburr the air hole well.",
+     "do": [
+      {
+       "tool": "cnc_mill"
+      },
+      {
+       "tool": "tap",
+       "on": "screw"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "valve_flap.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut two valve flaps",
+     "note": "Silicone, 1 mm. Two of each. Cut the slits with a fresh blade so that each tongue moves freely.\nThe tongues must lie flat.",
+     "do": [
+      {
+       "tool": "template",
+       "on": "outline + holes"
+      },
+      {
+       "tool": "knife",
+       "in": "mat",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "light_pad.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut two light pads",
+     "note": "Silicone foam. Each wraps one side edge of the light and sits under its corner.\nYou can build one from 4 mm strips with silicone glue.",
+     "do": [
+      {
+       "tool": "knife",
+       "in": "mat",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cover.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the lid cut and stepped",
+     "note": "White food-grade polypropylene, {cover.t as length} thick, with a food-contact certificate.\nThe step under the lid drops into the liner with 3 mm to spare all round.\nDo not print it in resin. Damp drips from it into the algae.",
+     "do": {
+      "tool": "cnc_mill"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hatch.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the clear cover cut",
+     "note": "Clear cast acrylic, {hatch.t as length} finished plate with a 3 mm step below, food-contact grade.\nKeep the slot. It clears the pipe and lets gas out.",
+     "do": {
+      "tool": "cnc_mill"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lift_pipe.part"
+   ],
+   "inputs": [
+    "method = Bend"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the lift pipe bent",
+     "note": "304 stainless tube, 19 mm outside, 16 mm inside.\nSmooth inside, with no wrinkles, and both ends deburred.",
+     "do": "tube_bender"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lift_air.part"
+   ],
+   "inputs": [
+    "method = Bend"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the lift air tube bent",
+     "note": "304 stainless tube, 6 mm outside, 4 mm inside. The hook goes up inside the lift pipe.",
+     "do": "tube_bender"
+    },
+    {
+     "title": "Have its siphon hole drilled",
+     "note": "One 0.5 mm hole, 22 mm below the top of the lid. Do not leave it out or drill it wider.\nIt is meant to let air in, so the liner should not siphon back to the pump.",
+     "do": {
+      "tool": "drill_press",
+      "on": "siphon_break"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bubble_tube.part"
+   ],
+   "inputs": [
+    "method = Bend then weld then drill"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the bubble tube bent",
+     "note": "The same 6 mm tube. It runs along the back of the liner floor.",
+     "do": "tube_bender"
+    },
+    {
+     "title": "Have its far end welded shut",
+     "note": "Smooth, with no crevice. Ask for the weld to be pickled and passivated, so it resists rust.",
+     "do": {
+      "tool": "welder",
+      "on": "tube.end + bore.end"
+     }
+    },
+    {
+     "title": "Have the small holes drilled",
+     "note": "{bubble_tube.holes} holes of 1 mm along the floor run, and one of 0.5 mm near the top, 22 mm below the lid.\nDeburr them all.",
+     "do": {
+      "tool": "drill_press",
+      "on": "bubble_holes + siphon_break"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Stand the body on a dry bench",
+   "note": "Use a level, solid bench that can carry 25 kg, near a GFCI outlet and out of direct sun.\nSet the waterproof tray down first and stand the body in it. The body is meant to hold the whole tank if the liner leaks, and the tray is a backup.\nThis is its place. Never carry it with water in it.\nBefore you use it, pour 9 L of plain water into the bare body, with no liner or light in it. Watch for drips for an hour, then bail it out and dry it.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Put up the pump's own shelf",
+   "note": "Do this before there is any algae, and cover the body, since drilling makes dust. Wear eye protection and a dust mask.\nChoose the outlet first. It should be a GFCI outlet higher than the lid, on the far side of the shelf from the grower. Never use one behind or below the grower or its hoses. Hold the pump in place and check that its 1.2 m cord reaches with a slack loop. If not, choose another place. Do not use an extension cord.\nFix it to a solid wall beside the grower, never over it. Leave about 200 mm between them. Its top should be at least 320 mm above the surface the body stands on, so the pump sits higher than the lid and the pipe.\nUse a cable detector, and never drill straight above or below an outlet or switch. Screw into studs or masonry, with screws the shelf maker names, and check that it is level.\nKeep children and pets out of this area for as long as the grower is here. A child could pull the shelf down.",
+   "moves": [
+    {
+     "add": "pump_shelf",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Leak test the liner with plain water",
+   "note": "Do this in a sink or bathtub, not in the body. Fill it to {culture.level as length} deep and leave it a full day.\nIf it leaks or has a crack, replace it. Never glue it.\nEmpty it with a jug before you lift it.",
+   "do": {
+    "tool": "jug",
+    "does": "nothing",
+    "on": "body"
+   }
+  },
+  {
+   "title": "Pad the light and slide it in",
+   "note": "Leave the wire legs off the light. Push a foam pad onto each side edge, with its closed end at the bottom. Its cable goes through the notch in one pad. Cut the notch to suit yours.\nThe lit side faces the front. Lower it into its slots. Only foam should touch the body, on every side.\nLead its cable up behind it. Keep its controller out of the body, high up and dry, since only the light itself is waterproof.",
+   "moves": [
+    {
+     "add": "light_pads",
+     "on": "light",
+     "from": "-z"
+    },
+    {
+     "add": "light",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the two air tubes to the lid",
+   "note": "Push each tube up through its hole from below. The hooked one goes beside the big hole.\nSlide a small silicone ring down each to rest on the lid.",
+   "moves": [
+    {
+     "add": "lift_air",
+     "on": "cover",
+     "from": "-z"
+    },
+    {
+     "add": "bubble_tube",
+     "on": "cover",
+     "from": "-z"
+    },
+    {
+     "add": "rings",
+     "on": "cover",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Put the check valves together",
+   "note": "Press a greased O-ring into the groove inside each base.\nLay a flap on the base with its tongue over the deep pocket, then add the top.\nTighten the three screws evenly, just snug.\nTest each with a clean rubber bulb or hand pump, never your mouth. Air should pass from the top, and not from the bottom.",
+   "moves": [
+    {
+     "add": "tube_seals[0]",
+     "on": "check_valves[0]",
+     "from": "-z"
+    },
+    {
+     "add": "tube_seals[1]",
+     "on": "check_valves[1]",
+     "from": "-z"
+    },
+    {
+     "add": "valve_flaps[0]",
+     "on": "check_valves[0]",
+     "from": "+z"
+    },
+    {
+     "add": "valve_flaps[1]",
+     "on": "check_valves[1]",
+     "from": "+z"
+    },
+    {
+     "add": "valve_tops[0]",
+     "on": "valve_flaps[0]",
+     "from": "+z"
+    },
+    {
+     "add": "valve_tops[1]",
+     "on": "valve_flaps[1]",
+     "from": "+z"
+    },
+    {
+     "add": "valve_screws_1",
+     "on": "valve_tops[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "valve_screws_2",
+     "on": "valve_tops[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Put the harvest tap together",
+   "note": "Grease the O-rings and the plug lightly, and keep grease out of the air hole.\nPush the plug through from the front. Add the washer and screw at the back, just loose enough to turn.\nIn line with the tube is open. Across it is shut.",
+   "moves": [
+    {
+     "add": "stem_seal",
+     "on": "air_tap",
+     "from": "-z"
+    },
+    {
+     "add": "plug_seals",
+     "on": "tap_handle",
+     "from": "+y"
+    },
+    {
+     "add": "tap_handle",
+     "on": "air_tap",
+     "from": "-y"
+    },
+    {
+     "add": "tap_washer",
+     "on": "air_tap",
+     "from": "+y"
+    },
+    {
+     "add": "tap_screw",
+     "on": "tap_washer",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Push on the check valves and tap",
+   "note": "A check valve goes on each tube, with its wide base down.\nThe tap goes on top of the hooked one. Turn it shut, across the tube.",
+   "moves": [
+    {
+     "add": "check_valves",
+     "on": "cover",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "air_tap",
+     "on": "valve_tops[0]",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Wash everything that touches algae",
+   "note": "Mild soap, then rinse, then food-safe sanitizer as its label says, then drinking water.\nThat means the liner, lid, clear cover, pipes, both pans, cloth, check valves, tap and hoses. Take the valves and tap apart to wash them, then let them dry. Keep the air filters dry.\nNo alcohol on the clear cover.",
+   "do": {
+    "tool": "sponge",
+    "does": "nothing",
+    "on": "cover"
+   }
+  },
+  {
+   "title": "Set the clean liner in the body",
+   "note": "It drops inside the low ring and rests on three pads.\nIts rim stands above the body, so the algae should never touch resin.",
+   "moves": [
+    {
+     "add": "liner",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Lower the lid onto the liner",
+   "note": "Guide the long tube along the back of the floor.\nThe lid should drop in and sit flat on the rim.",
+   "moves": [
+    {
+     "add": "cover",
+     "on": "liner",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Check that the pan hangs in the lid",
+   "note": "The rim should rest on the lid, and the pan should lift out freely.\nLay the cloth in it with its edges turned up, but below the side holes.",
+   "moves": [
+    {
+     "add": "strainer",
+     "on": "cover",
+     "from": "+z"
+    },
+    {
+     "add": "cloth",
+     "on": "strainer",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Slip the lift pipe over the hooked tube",
+   "note": "Slide the big ring onto the pipe first.\nLower the pipe through its hole until the ring rests on the lid. The hooked tube goes up inside it.\nThe spout points forward, into the opening.",
+   "moves": [
+    {
+     "add": "lift_ring",
+     "on": "lift_pipe",
+     "from": "-z"
+    },
+    {
+     "add": "lift_pipe",
+     "on": "cover",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Test the pump on the table",
+   "note": "Do this at a table, away from the tank. Use only the pump whose ETL mark and number you have checked.\nBefore every first plug-in, loop the cord below its plug, dry your hands, press the GFCI's test button and reset it.\nJoin its two outlets with a T-piece. Clip the hose end 150 mm under water in a deep jug before you plug in, and catch the air in an upturned 1 L bottle. Keep the pump higher than the jug and well away from it.\nTurn its dial right up. The bottle should fill in 15 seconds or less. If it takes over 20, look for a leak or ask the maker.\nRun it for a few hours while you are there. It may get warm. If it gets too hot to hold, or smells, unplug it and do not use it again.",
+   "show": [
+    "pump"
+   ]
+  },
+  {
+   "title": "Set the pump on its own shelf and connect it",
+   "note": "Stand it on its feet inside the raised edges. Leave space all round it, and keep the filter under it clear. Put nothing on top of it, and keep things that burn away from it.\nJoin the two outlets with one T-piece, then split the air with the other. That way it can still get out when the tap is shut.\nRun two hoses down to the lid: one to the tap, one to the other check valve. Fit an air filter in each. Tie the hoses to the shelf, with some slack between the tie and the pump, so a tug cannot pull it down. Clip cords and hoses to the wall, out of reach of children and pets.\nMount the light's adapter on the wall, above and to one side, never on the bench. The light has its own timer and dimmer, on its controller. Mount that high up and dry too.\nThe pump runs on 120 V, so it must stay dry. Never move it onto the body, the lid or the bench. If it gets wet or falls, switch off the power at the breaker before you touch it, and do not use it again.\nUnplug it before you clean or move it.\nLoop each cable below its plug, so drips fall off. Dry your hands, press the GFCI's test button, reset it, then plug in.\nThen try it with plain water in the liner, since the filters slow the air. Fill it to {culture.level as length} deep. Turn the dial down if it splashes. Stay with it.\nUnplug the pump and light, then bail the water out through the opening.",
+   "moves": [
+    {
+     "add": "pump",
+     "on": "pump_shelf",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fill it with medium and live spirulina",
+   "note": "Do not start until the pump's maker has confirmed that it may run day and night. Until then, run it only while you are there.\nKeep the pump and light unplugged while you fill.\nWear gloves and eye protection. The medium is alkaline. Lock it, the sanitizer and the cleaner away from children.\nMix the ready-made food-grade medium with drinking water, at the dose on its label. Add no other salts or metals. Pour it in through the opening with a jug.\nAdd live food-grade spirulina from a food supplier. Never use algae from a pond.\nStop at {culture.level as length} deep, about {culture.volume as volume}.",
+   "moves": [
+    {
+     "add": "culture",
+     "on": "liner",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Put the clear cover on and grow",
+   "note": "While it grows, leave the pan out and lay the clear cover in the lid.\nNever block its slot, since gas has to get out.\nSet the light to 50% and its timer to 12 hours. After a power cut, set both again. After 3 hours, measure the top edge of the light. Turn it up in small steps, and keep that edge under 50 °C, since some resins soften near there.\nKeep the algae at 25 to 35 °C. In a hot room, dim the light or run it less.\nThis light warms the tank only a little, so use a room that stays near 25 °C. Never put a heater in or under the tank.\nTop up lost water with drinking water. Before you top up or reach in, unplug the pump and light and dry your hands.\nThe clear cover only rests there, so it will not keep a child or pet out. Expect about two weeks or more before the first harvest.\nEach month, unplug the pump and look it over, with its cord and hoses. Clean the filter under it as its maker says, and check that the shelf is still tight. Replace the two valve flaps once a year, or at the first crack.",
+   "moves": [
+    {
+     "add": "hatch",
+     "on": "cover",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Check it before each harvest",
+   "note": "Test pH in a small cup of algae, then throw that away. Never dip the meter in the tank.\nHarvest only between pH 9.5 and 10.5.\nLook at a drop under the microscope. Healthy spirulina is green spirals.\nThrow it all out and clean everything, as in the last step, if you see other growth, if pH falls below 9, or if it smells bad or turns yellow or brown.\nIf you find water in the bottom of the body, unplug the light and pump at the wall before you reach in. If the plugs or the outlet are wet, switch off the power at the breaker first. The liner leaks. Throw that culture out too.\nNever harvest a batch that fails, even if it recovers.",
+   "show": [
+    "culture",
+    "liner"
+   ]
+  },
+  {
+   "title": "Strain: hang the pan and open the tap",
+   "note": "The pump has to run for this. Touch only the tap, pipe and pans, never the pump, its plug or its cord.\nTake the clear cover off. Raise the pipe about 20 mm and swing its spout aside.\nHang the solid pan in the opening, swing the spout back and lower it. Open the tap for about half a minute, and shut it before the pan is half full. Keep your hand on the tap, since this pan has no overflow holes.\nSwing the spout aside again and throw that stale water away.\nHang the strainer pan, lay the cloth in it with its edges turned up, but below the side holes.\nSwing the spout back, lower it, and put the cover on.\nTurn the tap in line with the tube. Algae stays on the cloth and the water runs back into the tank.\nStay with it. Shut the tap after about an hour, or when the water in the pan reaches the side holes.",
+   "show": [
+    "strainer",
+    "cloth",
+    "air_tap",
+    "tap_handle",
+    "lift_pipe"
+   ]
+  },
+  {
+   "title": "Rinse and press the paste",
+   "note": "Shut the tap, swing the spout aside and lift the pan out over a clean bowl.\nRinse the paste with drinking water. Gather the cloth and press out the water with clean gloves.\nLeave at least half the algae in the liner to grow back.\nWash and sanitize the pan and cloth each time.\nTo clean the pipe and tubes, first unplug the pump and light and dry your hands. Then pull the hoses off the tap and valve. Carry wet parts away from the pump side.\nRaise the pipe out and brush its inside. The two thin air tubes are too narrow to brush, and come out downward, so lift the whole lid off first. Flush them with sanitizer and then drinking water, and let them drain. Replace a tube that will not flush clear.\nPlug in again only when everything is back and your hands are dry.",
+   "show": [
+    "strainer",
+    "cloth"
+   ]
+  },
+  {
+   "title": "Dry it straight after pressing",
+   "note": "Stand the dryer on a separate dry counter, at least 1 m from the grower, on a GFCI outlet. Use only one with a UL or ETL mark, an automatic shut-off timer and an overheat cutoff.\nSpread the paste no more than 2 mm thick on the lined trays.\nStart at once and dry at 60 to 65 °C until it snaps. Do not go cooler, since germs can grow in warm, damp paste.\nStart in the morning, set the timer and stay nearby. Never leave the dryer on overnight or when you go out. Throw the paste out if it is not crisp by evening.\nThis is not proven to kill germs, so everything has to be clean.",
+   "moves": [
+    {
+     "add": "dryer",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Grind it to powder",
+   "note": "Keep the grinder by the dryer, at least 1 m from the grower, on a GFCI outlet. Dry your hands first.\nBreak the flakes into the grinder and run it in short bursts with the lid on.\nUnplug it before you reach near the blade.\nLet the dust settle before you open it, and do not breathe it in.",
+   "moves": [
+    {
+     "add": "grinder",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Jar it and have it tested",
+   "note": "Store the powder dry, dark and airtight, with the date on it. Label every jar NOT TESTED, DO NOT EAT until its lot passes, and lock it away from children. Keep the glass jar by the dryer, never near the open liner.\nFirst ask a food lab how much it needs to test for microcystins, heavy metals and bacteria, often 50 to 100 g.\nThe test uses that powder up. So save at least three times as much, then mix it well into one dated lot. At about 3 g a harvest, that is about 57 harvests for a 50 g test and 114 for a 100 g one. Use a clean food container big enough to mix the whole lot, since it will not fit this jar.\nAsk the lab how long untested powder may be kept, and what use-by date to write on it.\nNobody eats any until that whole lot passes. Never add new powder to a tested lot.\nAsk the lab or a doctor for a daily limit, and write it on the jar. Do not eat it by the scoop like shop protein powder.\nPeople with PKU, an autoimmune condition or an algae allergy should not eat it. Ask a doctor if unsure.",
+   "moves": [
+    {
+     "add": "jar",
+     "on": "body",
+     "from": "+z"
+    },
+    {
+     "add": "powder",
+     "on": "jar",
+     "from": "+z"
+    },
+    {
+     "add": "jar_lid",
+     "on": "jar",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Empty it, clean it or put it away",
+   "note": "Do this if a batch fails, if the liner leaks, or when you stop growing. Wear gloves and eye protection.\nUnplug the pump and light at the wall and dry your hands. Then pull the hoses off the tap and valve.\nLift the lid off, with its pipe and tubes. Bail the liner with a jug until it is nearly empty, and only then lift it out. Full, it weighs about 10 kg.\nNever carry the body or liner with water in it.\nWash and sanitize everything that touched the algae, as in the washing step. Let it all dry.\nStore the pump dry, with its cord off the floor. Keep leftover medium, sanitizer and powder locked away.",
+   "show": [
+    "liner",
+    "cover"
+   ]
+  }
+ ],
+ "inputs": [
+  "body.width = 322 mm",
+  "body.wall = 4 mm",
+  "108 mm <= body.spill <= 125 mm",
+  "liner.deep = 200 mm",
+  "130 mm <= culture.level <= 152 mm",
+  "strainer.deep = 40 mm",
+  "cover.t = 10 mm",
+  "cover.drop = 5 mm",
+  "light_panel.t = 10 mm",
+  "light_panel.width = 260 mm",
+  "light_panel.height = 92 mm",
+  "pump.zmin > cover.zmax + 60 mm",
+  "pump_shelf.xmax < body.xmin - 100 mm",
+  "pump.xsize < 180 mm",
+  "pump.ysize < 110 mm"
+ ]
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Valve flap" {
+  material "Silicone rubber" (density: 1150 kg/m3)
+  color "#d98a5c"
+  made by cut
+  or made by laser
+  param t = 1 mm in 0.8..1.2 mm "Thickness"
+  // The tongue in the middle is the valve. The rim is the gasket.
+  sketch plan on xy {
+    slit = rect(6.5 mm, 6.5 mm) - rect(5.3 mm, 6.6 mm, center: [0, 0.65 mm])
+    ring_holes = repeat(circle(d: 2.7 mm), at: ring(center: [0, 0], d: 18 mm, count: 3))
+    outline = circle(d: 24 mm) - ring_holes - slit
+  }
+  sheet = extrude(plan, t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top = place(origin: [0, 0, t], z: [0, 0, 1])
+}

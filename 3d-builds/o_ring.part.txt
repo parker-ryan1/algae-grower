@@ -1,0 +1,13 @@
+partdown 3
+part "O-ring" {
+  material "Silicone rubber" (density: 1150 kg/m3)
+  color "#c2543f"
+  bought
+  designation "Silicone O-ring, {id:mm} mm inside x 1 mm thick"
+  param id = 6 mm in 4..8 mm "Inside"
+  param squeezed_out = 7.6 mm in 5..9 mm "Outside when squeezed"
+  // Drawn as it sits, squeezed in its groove.
+  sketch half on xz { ring = rect((squeezed_out - id) / 2, 1 mm, center: [(squeezed_out + id) / 4, 0], corner: 0.3 mm) }
+  ring = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

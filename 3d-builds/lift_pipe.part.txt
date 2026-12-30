@@ -1,0 +1,14 @@
+partdown 3
+part "Lift pipe" {
+  material "304 stainless"
+  color "#b9bfc2"
+  made by bend
+  param od = 19 mm in 16..20 mm "Outside diameter"
+  param wall = 1.5 mm in 1..2 mm "Wall"
+  // Bubbles rising inside carry the culture up and over into the strainer, with no pump in the water.
+  // z = 0 is the top of the lid.
+  // why: the bend is as low as it can be, since each extra bit of height slows the flow.
+  pipe = tube(along: [[0, 0, -187 mm], [0, 0, 37 mm], [57 mm, 0, 37 mm], [57 mm, 0, -7 mm]], d: od, bend: 28 mm)
+  bore = cut(along: [[0, 0, -188 mm], [0, 0, 37 mm], [57 mm, 0, 37 mm], [57 mm, 0, -8 mm]], d: od - 2 * wall, bend: 28 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

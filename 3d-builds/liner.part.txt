@@ -1,0 +1,28 @@
+partdown 3
+part "Food liner" {
+  material "Food-grade polypropylene" (density: 905 kg/m3)
+  color "#e9efe9"
+  bought
+  designation "GN 1/2 food pan, 200 mm deep, see-through polypropylene, food-contact rated"
+  // why: resin is not food-safe, so only this bought pan ever holds the algae. It lifts out to wash.
+  param deep = 200 mm in 195..203 mm "Depth"
+  param wall = 3 mm in 2..4 mm "Wall"
+  // rough: the lean of the sides differs a little between makers.
+  let low_l = 280 mm
+  let low_d = 220 mm
+  let lean = 20 mm / deep
+  let mouth_l = 300 mm - 2 * wall
+  let mouth_d = 240 mm - 2 * wall
+  sketch low_plan on xy { outline = rect(low_l, low_d, corner: 20 mm) }
+  sketch high_plan on xy(deep) { outline = rect(300 mm, 240 mm, corner: 22 mm) }
+  body = loft([low_plan, high_plan])
+  sketch rim_plan on xy(deep) { rim = rect(325 mm, 265 mm, corner: 28 mm) }
+  rim = extrude(rim_plan, wall, down: true)
+  // The hollow.
+  sketch in_low on xy(wall) { outline = rect(low_l - 2 * wall + lean * wall, low_d - 2 * wall + lean * wall, corner: 17 mm) }
+  sketch in_high on xy(deep) { outline = rect(mouth_l, mouth_d, corner: 19 mm) }
+  hollow = cut(loft: [in_low, in_high])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame inside = place(origin: [0, 0, wall], z: [0, 0, 1])
+  frame rim_top = place(origin: [0, 0, deep], z: [0, 0, 1])
+}

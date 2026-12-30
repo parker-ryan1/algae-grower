@@ -1,0 +1,14 @@
+partdown 3
+part "Grinder" {
+  material "304 stainless"
+  color "#c3c8ca"
+  bought
+  designation "Blade coffee or spice grinder with a removable steel cup and a lid switch, kept for algae only"
+  mass 900 g
+  sketch half on xz { half = path([0, 0], line([46 mm, 0]), line([48 mm, 4 mm]), line([44 mm, 104 mm]), line([0, 104 mm])) }
+  body = revolve(half, axis: y)
+  sketch lid_half on xz { lid = path([0, 104 mm], line([45 mm, 104 mm]), line([44 mm, 158 mm]), arc([34 mm, 170 mm], radius: 12 mm, way: ccw), line([0, 170 mm])) }
+  lid = revolve(lid_half, axis: y)
+  color lid "#59635f"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

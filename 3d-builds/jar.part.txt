@@ -1,0 +1,14 @@
+partdown 3
+part "Powder jar" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#e6f3f1"
+  bought
+  designation "Airtight 250 mL glass jar with a lid and a food-safe drying packet"
+  sketch half on xz { half = path([0, 0], line([30 mm, 0]), arc([34 mm, 4 mm], radius: 4 mm, way: ccw), line([34 mm, 78 mm]), line([28 mm, 88 mm]), line([28 mm, 98 mm]), line([0, 98 mm])) }
+  jar = revolve(half, axis: y)
+  sketch hollow_half on xz { half = path([0, 5 mm], line([31 mm, 5 mm]), line([31 mm, 77 mm]), line([25 mm, 87 mm]), line([25 mm, 99 mm]), line([0, 99 mm])) }
+  hollow = cut(hollow_half, axis: y)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top = place(origin: [0, 0, 98 mm], z: [0, 0, 1])
+  frame floor = place(origin: [0, 0, 5 mm], z: [0, 0, 1])
+}

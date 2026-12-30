@@ -1,0 +1,14 @@
+partdown 3
+part "Lift air tube" {
+  material "304 stainless"
+  color "#aeb4b8"
+  made by bend
+  // Hooks up into the bottom of the lift pipe. z = 0 is the top of the lid.
+  tube = tube(along: [[0, 0, 26 mm], [0, 0, -193 mm], [26 mm, 0, -193 mm], [26 mm, 0, -160 mm]], d: 6 mm, bend: 12.5 mm)
+  bore = cut(along: [[0, 0, 27 mm], [0, 0, -193 mm], [26 mm, 0, -193 mm], [26 mm, 0, -159 mm]], d: 4 mm, bend: 12.5 mm)
+  // why: this hole stays above the water, so that air can break a siphon back to the pump. Any wider and it wastes the lift air.
+  frame break_side = place(origin: [0, -3 mm, -22 mm], z: [0, -1, 0])
+  siphon_break = hole(break_side, at: [0, 0], d: 0.5 mm, depth: 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame tip = place(origin: [0, 0, 26 mm], z: [0, 0, 1])
+}

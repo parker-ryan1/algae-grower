@@ -1,0 +1,35 @@
+partdown 3
+part "Liner lid" {
+  use liner = part("liner.part")
+  material "Food-grade polypropylene" (density: 905 kg/m3)
+  color "#f2f1ec"
+  made by machine
+  or made by cnc_router
+  param t = 10 mm in 8..14 mm "Thickness"
+  param drop = 5 mm in 3..6 mm "How far it drops into the liner"
+  let pan_y = -38 mm
+  let pipe_x = -60 mm
+  let pipe_y = 72 mm
+  // The lid's underside is z = 0 where it rests on the liner's rim.
+  sketch plan on xy { outline = rect(325 mm, 265 mm, corner: 28 mm) }
+  plate = extrude(plan, t - drop)
+  // why: this step holds the lid in place, and makes damp drip back into the liner.
+  sketch step_plan on plate.bottom { outline = rect(liner.mouth_l - 6 mm, liner.mouth_d - 6 mm, corner: 18 mm) }
+  step = extrude(step_plan, drop)
+  // The strainer hangs in this opening.
+  sketch mouth_plan on plate.top { mouth = rect(246 mm, 143 mm, center: [0, pan_y], corner: 12 mm) }
+  mouth = cut(mouth_plan)
+  lift_hole = hole(plate.top, at: [pipe_x, pipe_y], d: 19.6 mm)
+  air_holes = hole(plate.top, at: [[pipe_x - 26 mm, pipe_y], [-125 mm, 95 mm]], d: 6.6 mm)
+  // Lets a fingertip under the clear cover.
+  sketch scoop_plan on plate.top { scoop = rect(24 mm, 44 mm, center: [141 mm, pan_y], corner: 10 mm) }
+  scoop = cut(scoop_plan, depth: 3 mm)
+  soft_top = fillet(edges(plate.top, plate.sides), 1.5 mm)
+  soft_mouth = chamfer(edges(mouth.walls, plate.top), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top = place(origin: [0, pan_y, t - drop], z: [0, 0, 1])
+  // The spout points forward, into the strainer.
+  frame lift = place(origin: [pipe_x, pipe_y, t - drop], z: [0, 0, 1], x: [0, -1, 0])
+  frame grips = place(origin: [pipe_x - 26 mm, pipe_y, t - drop], z: [0, 0, 1])
+  frame back_grip = place(origin: [-125 mm, 95 mm, t - drop], z: [0, 0, 1])
+}

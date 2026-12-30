@@ -1,0 +1,10 @@
+partdown 3
+part "Tap washer" {
+  material "304 stainless"
+  color "#c3c9cc"
+  bought
+  designation "Stainless M3 large washer, 12 mm outside"
+  sketch plan on xy { washer = circle(d: 12 mm) - circle(d: 3.2 mm) }
+  washer = extrude(plan, 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Air pump" {
+  material "ABS"
+  color "#c3c8ca"
+  bought
+  designation "Active Aqua AAPA7.8L air pump (Hydrofarm), 120 V, 3 W, 7.8 L/min, two outlets, no battery"
+  mass 0.65 kg
+  // rough: the outside size is the maker's. The shape, feet and outlets are judged from pictures.
+  sketch plan on xy { outline = rect(95 mm, 155 mm, center: [0, -5 mm], corner: 24 mm) }
+  body = extrude(plan, 60 mm, from: 10 mm)
+  crown = fillet(edges(body.top, body.sides), 16 mm)
+  belly = fillet(edges(body.bottom, body.sides), 8 mm)
+  sketch seam_plan on xy(34 mm) { seam = rect(110 mm, 175 mm, center: [0, -5 mm]) - rect(93 mm, 153 mm, center: [0, -5 mm], corner: 23 mm) }
+  seam = cut(seam_plan, depth: 3 mm)
+  // why: the inlet filter is underneath, so the feet have to leave air below it.
+  sketch feet_plan on body.bottom { feet = repeat(circle(d: 14 mm), at: grid(center: [0, -5 mm], count: [2, 2], step: [54 mm, 110 mm])) }
+  feet = extrude(feet_plan, 10 mm)
+  color feet "#33393b"
+  sketch dial_plan on body.top { ring = circle(d: 28 mm, center: [0, -45 mm]) - circle(d: 24 mm, center: [0, -45 mm]) }
+  dial = cut(dial_plan, depth: 2 mm)
+  sketch port_plan on body.back { ports = repeat(circle(d: 5 mm, center: [0, 24 mm]), at: [[-12 mm, 0], [12 mm, 0]]) }
+  ports = extrude(port_plan, 10 mm)
+  bores = hole(ports.end, at: [[-12 mm, 24 mm], [12 mm, 24 mm]], d: 3 mm, depth: 9 mm)
+  color ports "#b9a25a"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

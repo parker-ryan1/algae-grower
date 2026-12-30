@@ -1,0 +1,12 @@
+partdown 3
+part "Algae powder" {
+  material "Spirulina powder" (density: 500 kg/m3)
+  color "#1f6b3f"
+  bought
+  designation ""
+  // The finished powder, to show the last step.
+  param deep = 30 mm in 5..65 mm "Depth of powder"
+  sketch plan on xy { disc = circle(d: 61.6 mm) }
+  powder = extrude(plan, deep)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,1154 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "dry",
+ "place": "kitchen",
+ "let": {
+  "taken": "culture.volume * density * 1 g/L * share / 100",
+  "dry": "taken * 0.9",
+  "protein": "dry * 0.6"
+ },
+ "design": {
+  "fixed": true,
+  "loose": [
+   "strainer",
+   "hatch"
+  ],
+  "hollow": [
+   "strainer",
+   "cover",
+   "liner",
+   "body"
+  ],
+  "finish": {
+   "liner": "glass",
+   "hatch": "glass",
+   "jar": "glass"
+  },
+  "standIns": {
+   "hatch": [
+    {
+     "box": [
+      "270 mm",
+      "166 mm",
+      "6 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "3 mm"
+     ]
+    }
+   ],
+   "lift_pipe": [],
+   "culture": [],
+   "cloth": [],
+   "lift_air": [],
+   "bubble_tube": [],
+   "strainer": [
+    {
+     "box": [
+      "226 mm",
+      "123 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "-37 mm"
+     ]
+    },
+    {
+     "box": [
+      "265 mm",
+      "12 mm",
+      "1 mm"
+     ],
+     "at": [
+      0,
+      "-74.5 mm",
+      "0.5 mm"
+     ]
+    },
+    {
+     "box": [
+      "265 mm",
+      "12 mm",
+      "1 mm"
+     ],
+     "at": [
+      0,
+      "74.5 mm",
+      "0.5 mm"
+     ]
+    }
+   ],
+   "light_pads": []
+  }
+ },
+ "joints": {
+  "pipe_swing.z": {
+   "friction": "8 N"
+  }
+ },
+ "props": {
+  "paste": {
+   "on": "cloth",
+   "at": [
+    0,
+    0,
+    "0.8 mm"
+   ],
+   "opacity": 0,
+   "scale": [
+    1,
+    1,
+    0.1
+   ],
+   "shapes": [
+    {
+     "box": [
+      "216 mm",
+      "113 mm",
+      "7 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "3.5 mm"
+     ],
+     "round": "3 mm",
+     "color": "#17603a",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "spout_flow": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-60 mm",
+       "15 mm",
+       "208 mm"
+      ],
+      [
+       "-60 mm",
+       "14 mm",
+       "198 mm"
+      ],
+      [
+       "-60 mm",
+       "11 mm",
+       "183 mm"
+      ]
+     ],
+     "d": [
+      "13 mm",
+      "11 mm",
+      "13 mm"
+     ],
+     "flow": "500 mm/s",
+     "finish": "gloss",
+     "color": "#2a7d49",
+     "ghost": true
+    }
+   ]
+  },
+  "drips": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-90 mm",
+       "-5 mm",
+       "172 mm"
+      ],
+      [
+       "-90 mm",
+       "-5 mm",
+       "168 mm"
+      ],
+      [
+       "-90 mm",
+       "-5 mm",
+       "culture.zmax"
+      ]
+     ],
+     "d": "4 mm",
+     "flow": "350 mm/s",
+     "grain": "4 mm",
+     "finish": "gloss",
+     "color": "#9fd6ae",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-60 mm",
+       "-75 mm",
+       "172 mm"
+      ],
+      [
+       "-60 mm",
+       "-75 mm",
+       "168 mm"
+      ],
+      [
+       "-60 mm",
+       "-75 mm",
+       "culture.zmax"
+      ]
+     ],
+     "d": "4 mm",
+     "flow": "350 mm/s",
+     "grain": "4 mm",
+     "finish": "gloss",
+     "color": "#9fd6ae",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-30 mm",
+       "-5 mm",
+       "172 mm"
+      ],
+      [
+       "-30 mm",
+       "-5 mm",
+       "168 mm"
+      ],
+      [
+       "-30 mm",
+       "-5 mm",
+       "culture.zmax"
+      ]
+     ],
+     "d": "4 mm",
+     "flow": "350 mm/s",
+     "grain": "4 mm",
+     "finish": "gloss",
+     "color": "#9fd6ae",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "0 mm",
+       "-75 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "-75 mm",
+       "168 mm"
+      ],
+      [
+       "0 mm",
+       "-75 mm",
+       "culture.zmax"
+      ]
+     ],
+     "d": "4 mm",
+     "flow": "350 mm/s",
+     "grain": "4 mm",
+     "finish": "gloss",
+     "color": "#9fd6ae",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "30 mm",
+       "-5 mm",
+       "172 mm"
+      ],
+      [
+       "30 mm",
+       "-5 mm",
+       "168 mm"
+      ],
+      [
+       "30 mm",
+       "-5 mm",
+       "culture.zmax"
+      ]
+     ],
+     "d": "4 mm",
+     "flow": "350 mm/s",
+     "grain": "4 mm",
+     "finish": "gloss",
+     "color": "#9fd6ae",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "60 mm",
+       "-75 mm",
+       "172 mm"
+      ],
+      [
+       "60 mm",
+       "-75 mm",
+       "168 mm"
+      ],
+      [
+       "60 mm",
+       "-75 mm",
+       "culture.zmax"
+      ]
+     ],
+     "d": "4 mm",
+     "flow": "350 mm/s",
+     "grain": "4 mm",
+     "finish": "gloss",
+     "color": "#9fd6ae",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "90 mm",
+       "-5 mm",
+       "172 mm"
+      ],
+      [
+       "90 mm",
+       "-5 mm",
+       "168 mm"
+      ],
+      [
+       "90 mm",
+       "-5 mm",
+       "culture.zmax"
+      ]
+     ],
+     "d": "4 mm",
+     "flow": "350 mm/s",
+     "grain": "4 mm",
+     "finish": "gloss",
+     "color": "#9fd6ae",
+     "ghost": true
+    }
+   ]
+  },
+  "bubbles": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-105 mm",
+       "90 mm",
+       "20 mm"
+      ],
+      [
+       "-100 mm",
+       "86 mm",
+       "65 mm"
+      ],
+      [
+       "-109 mm",
+       "80 mm",
+       "115 mm"
+      ],
+      [
+       "-102 mm",
+       "72 mm",
+       "culture.zmax - 3 mm"
+      ]
+     ],
+     "d": [
+      "5 mm",
+      "9 mm",
+      "13 mm",
+      "16 mm"
+     ],
+     "flow": "230 mm/s",
+     "grain": "5 mm",
+     "finish": "glass",
+     "color": "#eafff0",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-81 mm",
+       "90 mm",
+       "20 mm"
+      ],
+      [
+       "-76 mm",
+       "86 mm",
+       "65 mm"
+      ],
+      [
+       "-85 mm",
+       "80 mm",
+       "115 mm"
+      ],
+      [
+       "-78 mm",
+       "72 mm",
+       "culture.zmax - 3 mm"
+      ]
+     ],
+     "d": [
+      "5 mm",
+      "9 mm",
+      "13 mm",
+      "16 mm"
+     ],
+     "flow": "230 mm/s",
+     "grain": "6 mm",
+     "finish": "glass",
+     "color": "#eafff0",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-57 mm",
+       "90 mm",
+       "20 mm"
+      ],
+      [
+       "-52 mm",
+       "86 mm",
+       "65 mm"
+      ],
+      [
+       "-61 mm",
+       "80 mm",
+       "115 mm"
+      ],
+      [
+       "-54 mm",
+       "72 mm",
+       "culture.zmax - 3 mm"
+      ]
+     ],
+     "d": [
+      "5 mm",
+      "9 mm",
+      "13 mm",
+      "16 mm"
+     ],
+     "flow": "230 mm/s",
+     "grain": "7 mm",
+     "finish": "glass",
+     "color": "#eafff0",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-33 mm",
+       "90 mm",
+       "20 mm"
+      ],
+      [
+       "-28 mm",
+       "86 mm",
+       "65 mm"
+      ],
+      [
+       "-37 mm",
+       "80 mm",
+       "115 mm"
+      ],
+      [
+       "-30 mm",
+       "72 mm",
+       "culture.zmax - 3 mm"
+      ]
+     ],
+     "d": [
+      "5 mm",
+      "9 mm",
+      "13 mm",
+      "16 mm"
+     ],
+     "flow": "230 mm/s",
+     "grain": "8 mm",
+     "finish": "glass",
+     "color": "#eafff0",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-9 mm",
+       "90 mm",
+       "20 mm"
+      ],
+      [
+       "-4 mm",
+       "86 mm",
+       "65 mm"
+      ],
+      [
+       "-13 mm",
+       "80 mm",
+       "115 mm"
+      ],
+      [
+       "-6 mm",
+       "72 mm",
+       "culture.zmax - 3 mm"
+      ]
+     ],
+     "d": [
+      "5 mm",
+      "9 mm",
+      "13 mm",
+      "16 mm"
+     ],
+     "flow": "230 mm/s",
+     "grain": "5 mm",
+     "finish": "glass",
+     "color": "#eafff0",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "15 mm",
+       "90 mm",
+       "20 mm"
+      ],
+      [
+       "20 mm",
+       "86 mm",
+       "65 mm"
+      ],
+      [
+       "11 mm",
+       "80 mm",
+       "115 mm"
+      ],
+      [
+       "18 mm",
+       "72 mm",
+       "culture.zmax - 3 mm"
+      ]
+     ],
+     "d": [
+      "5 mm",
+      "9 mm",
+      "13 mm",
+      "16 mm"
+     ],
+     "flow": "230 mm/s",
+     "grain": "6 mm",
+     "finish": "glass",
+     "color": "#eafff0",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "39 mm",
+       "90 mm",
+       "20 mm"
+      ],
+      [
+       "44 mm",
+       "86 mm",
+       "65 mm"
+      ],
+      [
+       "35 mm",
+       "80 mm",
+       "115 mm"
+      ],
+      [
+       "42 mm",
+       "72 mm",
+       "culture.zmax - 3 mm"
+      ]
+     ],
+     "d": [
+      "5 mm",
+      "9 mm",
+      "13 mm",
+      "16 mm"
+     ],
+     "flow": "230 mm/s",
+     "grain": "7 mm",
+     "finish": "glass",
+     "color": "#eafff0",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "63 mm",
+       "90 mm",
+       "20 mm"
+      ],
+      [
+       "68 mm",
+       "86 mm",
+       "65 mm"
+      ],
+      [
+       "59 mm",
+       "80 mm",
+       "115 mm"
+      ],
+      [
+       "66 mm",
+       "72 mm",
+       "culture.zmax - 3 mm"
+      ]
+     ],
+     "d": [
+      "5 mm",
+      "9 mm",
+      "13 mm",
+      "16 mm"
+     ],
+     "flow": "230 mm/s",
+     "grain": "8 mm",
+     "finish": "glass",
+     "color": "#eafff0",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "87 mm",
+       "90 mm",
+       "20 mm"
+      ],
+      [
+       "92 mm",
+       "86 mm",
+       "65 mm"
+      ],
+      [
+       "83 mm",
+       "80 mm",
+       "115 mm"
+      ],
+      [
+       "90 mm",
+       "72 mm",
+       "culture.zmax - 3 mm"
+      ]
+     ],
+     "d": [
+      "5 mm",
+      "9 mm",
+      "13 mm",
+      "16 mm"
+     ],
+     "flow": "230 mm/s",
+     "grain": "5 mm",
+     "finish": "glass",
+     "color": "#eafff0",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "111 mm",
+       "90 mm",
+       "20 mm"
+      ],
+      [
+       "116 mm",
+       "86 mm",
+       "65 mm"
+      ],
+      [
+       "107 mm",
+       "80 mm",
+       "115 mm"
+      ],
+      [
+       "114 mm",
+       "72 mm",
+       "culture.zmax - 3 mm"
+      ]
+     ],
+     "d": [
+      "5 mm",
+      "9 mm",
+      "13 mm",
+      "16 mm"
+     ],
+     "flow": "230 mm/s",
+     "grain": "6 mm",
+     "finish": "glass",
+     "color": "#eafff0",
+     "ghost": true
+    }
+   ]
+  },
+  "airlines": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-397 mm",
+       "175 mm",
+       "344 mm"
+      ],
+      [
+       "-360 mm",
+       "175 mm",
+       "336 mm"
+      ],
+      [
+       "-260 mm",
+       "140 mm",
+       "305 mm"
+      ],
+      [
+       "-160 mm",
+       "100 mm",
+       "300 mm"
+      ],
+      [
+       "-125 mm",
+       "95 mm",
+       "285 mm"
+      ],
+      [
+       "-125 mm",
+       "95 mm",
+       "262 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#dfe9ea",
+     "finish": "frosted",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-397 mm",
+       "150 mm",
+       "344 mm"
+      ],
+      [
+       "-360 mm",
+       "150 mm",
+       "340 mm"
+      ],
+      [
+       "-240 mm",
+       "110 mm",
+       "328 mm"
+      ],
+      [
+       "-120 mm",
+       "76 mm",
+       "325 mm"
+      ],
+      [
+       "-86 mm",
+       "72 mm",
+       "312 mm"
+      ],
+      [
+       "-86 mm",
+       "72 mm",
+       "292 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#dfe9ea",
+     "finish": "frosted",
+     "ghost": true
+    }
+   ]
+  },
+  "spoon": {
+   "model": "spoon",
+   "at": [
+    "250 mm",
+    "-190 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "70 deg"
+   ]
+  },
+  "glass": {
+   "model": "tumbler",
+   "at": [
+    "300 mm",
+    "130 mm",
+    0
+   ]
+  }
+ },
+ "grips": {
+  "hatch": {
+   "kind": "edge",
+   "at": [
+    "130 mm",
+    0,
+    "3 mm"
+   ],
+   "from": [
+    1,
+    0,
+    0.3
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "strainer": {
+   "kind": "edge",
+   "at": [
+    "127 mm",
+    0,
+    "0.5 mm"
+   ],
+   "from": [
+    1,
+    0,
+    0.4
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "tap_handle": {
+   "kind": "pinch",
+   "at": [
+    "16 mm",
+    0,
+    "3 mm"
+   ],
+   "from": [
+    0.3,
+    0,
+    1
+   ],
+   "thumb": [
+    0,
+    1,
+    0
+   ]
+  },
+  "lift_pipe": {
+   "kind": "wrap",
+   "at": [
+    "28 mm",
+    0,
+    "37 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0.6
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "18 deg",
+   "24 deg"
+  ],
+  "at": [
+   "740 mm",
+   "0 mm",
+   "130 mm"
+  ],
+  "span": "2200 mm"
+ },
+ "sliders": [
+  {
+   "name": "Algae in the water",
+   "id": "density",
+   "range": [
+    0.3,
+    1.5
+   ],
+   "value": 0.8,
+   "step": 0.1,
+   "unit": "g/L"
+  },
+  {
+   "name": "Share you harvest",
+   "id": "share",
+   "range": [
+    20,
+    60
+   ],
+   "value": 40,
+   "step": 5,
+   "unit": "%"
+  }
+ ],
+ "readouts": [
+  {
+   "name": "Dry powder",
+   "text": "{dry as mass}"
+  },
+  {
+   "name": "Protein in it",
+   "text": "{protein as mass}"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "Harvest it",
+   "duration": "22 s",
+   "expect": [
+    "strainer on floor",
+    "hatch on floor"
+   ],
+   "inputs": [
+    "body.width = 322 mm",
+    "liner.deep = 200 mm",
+    "cover.t = 10 mm",
+    "strainer.deep = 40 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "culture",
+     "opacity": 0.85,
+     "color": "#1f7440"
+    },
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "light",
+     "glow": 0.7
+    },
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "powder",
+     "opacity": 0,
+     "scale": [
+      1,
+      1,
+      0.02
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "0.8 s",
+     "drive": "harvest_tap",
+     "to": 0,
+     "grip": "tap_handle",
+     "steady": true,
+     "button": "Start the harvest"
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.4 s",
+     "change": "spout_flow",
+     "opacity": 1
+    },
+    {
+     "t": "2 s",
+     "for": "0.4 s",
+     "change": "drips",
+     "opacity": 1
+    },
+    {
+     "t": "2 s",
+     "for": "0.3 s",
+     "change": "paste",
+     "opacity": 1
+    },
+    {
+     "t": "2 s",
+     "for": "5 s",
+     "change": "paste",
+     "scale": 1
+    },
+    {
+     "t": "2 s",
+     "for": "5 s",
+     "change": "culture",
+     "opacity": 0.7,
+     "color": "#5fa866"
+    },
+    {
+     "t": "7 s",
+     "for": "0.8 s",
+     "drive": "harvest_tap",
+     "to": "90 deg",
+     "grip": "tap_handle",
+     "steady": true
+    },
+    {
+     "t": "7.6 s",
+     "for": "0.4 s",
+     "change": "spout_flow",
+     "opacity": 0
+    },
+    {
+     "t": "8 s",
+     "for": "0.6 s",
+     "change": "drips",
+     "opacity": 0
+    },
+    {
+     "t": "9.2 s",
+     "for": "2 s",
+     "carry": "hatch",
+     "to": [
+      "-20 mm",
+      "-240 mm",
+      "6 mm"
+     ],
+     "lift": "110 mm",
+     "button": "Take out the algae"
+    },
+    {
+     "t": "11.8 s",
+     "for": "0.5 s",
+     "drive": "pipe_swing.z",
+     "to": "21 mm",
+     "grip": "lift_pipe",
+     "steady": true
+    },
+    {
+     "t": "12.4 s",
+     "for": "0.7 s",
+     "drive": "pipe_swing",
+     "to": "90 deg",
+     "grip": "lift_pipe",
+     "steady": true
+    },
+    {
+     "t": "13.7 s",
+     "for": "1 s",
+     "carry": "strainer",
+     "to": [
+      0,
+      "-38 mm",
+      "300 mm"
+     ],
+     "lift": 0,
+     "hold": "1 s"
+    },
+    {
+     "t": "14.8 s",
+     "for": "2.2 s",
+     "carry": "strainer",
+     "to": [
+      "330 mm",
+      "-60 mm",
+      "41 mm"
+     ],
+     "lift": "20 mm"
+    },
+    {
+     "t": "17.4 s",
+     "for": "2 s",
+     "change": "paste",
+     "scale": [
+      0.9,
+      0.9,
+      0.25
+     ],
+     "color": "#1d5a36",
+     "button": "Dry and grind it"
+    },
+    {
+     "t": "19 s",
+     "for": "0.8 s",
+     "change": "paste",
+     "opacity": 0
+    },
+    {
+     "t": "19.2 s",
+     "for": "0.2 s",
+     "change": "powder",
+     "opacity": 1
+    },
+    {
+     "t": "19.2 s",
+     "for": "1.8 s",
+     "change": "powder",
+     "scale": [
+      1,
+      1,
+      "min(1.8, max(0.03, dry / powder.mass))"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Grow it",
+   "duration": "9 s",
+   "expect": [
+    "strainer on cover"
+   ],
+   "inputs": [
+    "body.width = 322 mm",
+    "liner.deep = 200 mm",
+    "cover.t = 10 mm",
+    "strainer.deep = 40 mm"
+   ],
+   "readouts": [],
+   "sliders": [],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "culture",
+     "opacity": 0.55,
+     "color": "#cfe08c"
+    },
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "powder",
+     "opacity": 0,
+     "scale": [
+      1,
+      1,
+      0.02
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "0.5 s",
+     "change": "light",
+     "glow": 0.7
+    },
+    {
+     "t": "1 s",
+     "for": "7 s",
+     "change": "culture",
+     "opacity": 0.85,
+     "color": "#1f7440",
+     "button": "Grow for two weeks"
+    }
+   ]
+  }
+ ]
+}

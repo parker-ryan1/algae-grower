@@ -1,0 +1,19 @@
+partdown 3
+part "Spirulina culture" {
+  use liner = part("liner.part")
+  material "Algae culture" (density: 1010 kg/m3)
+  color "#2f8f5b"
+  bought
+  designation "Live food-grade spirulina starter, in growing medium made with food-grade salts"
+  param level = 150 mm in 120..152 mm "Water depth"
+  let low = liner.lean * liner.wall - 2 * liner.wall - 0.4 mm
+  let high = liner.lean * (liner.wall + level) - 2 * liner.wall - 0.4 mm
+  sketch low_plan on xy { outline = rect(liner.low_l + low, liner.low_d + low, corner: 17 mm) }
+  sketch high_plan on xy(level) { outline = rect(liner.low_l + high, liner.low_d + high, corner: 18 mm) }
+  liquid = loft([low_plan, high_plan])
+  // Room for the pipes that stand in it.
+  sketch lift_plan on xy(level) { gap = slot(from: [-86 mm, 72 mm], to: [-60 mm, 72 mm], width: 22 mm) }
+  lift_gap = cut(lift_plan)
+  bubble_gap = cut(along: [[-125 mm, 95 mm, level + 5 mm], [-125 mm, 95 mm, 9 mm], [127 mm, 95 mm, 9 mm]], d: 7 mm, bend: 15 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

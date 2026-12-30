@@ -1,0 +1,25 @@
+partdown 3
+part "Pump shelf" {
+  material "1018 steel"
+  color "#5b6468"
+  bought
+  designation "Steel wall shelf with a raised edge on the front and both ends, two brackets, rated for 10 kg or more, about 260 x 155 mm, painted, with wall screws and plugs"
+  // rough: any solid steel shelf of about this size will do. The wall screws are left out.
+  param wide = 260 mm in 220..400 mm "Width"
+  param deep = 155 mm in 135..250 mm "Depth"
+  let t = 2 mm
+  sketch plan on xy { outline = rect(wide, deep, center: [0, -deep / 2]) }
+  plate = extrude(plan, t, down: true)
+  // why: the pump shakes a little, so the raised edges should keep it from creeping off the front or either end.
+  sketch lip_plan on xy(-t) { front_lip = rect(wide, deep, center: [0, -deep / 2]) - rect(wide - 2 * t, deep, center: [0, -deep / 2 + t]) }
+  front_lip = extrude(lip_plan, 14 mm)
+  sketch wall_plan on xz { strips = repeat(rect(24 mm, 100 mm, center: [0, -50 mm]), at: [[-wide / 2 + 40 mm, 0], [wide / 2 - 40 mm, 0]]) }
+  strips = extrude(wall_plan, 3 mm)
+  sketch brace_plan on yz { brace = polygon([[0, 0], [-deep + 25 mm, 0], [-deep + 25 mm, -8 mm], [0, -95 mm]]) - polygon([[-12 mm, -12 mm], [-deep + 55 mm, -12 mm], [-12 mm, -66 mm]]) }
+  brace_mid = extrude(brace_plan, 4 mm, from: wide / 2 - 42 mm)
+  brace_left = mirror(brace_mid, across: yz)
+  screw_holes = hole(strips.front, at: [[-wide / 2 + 32 mm, -20 mm], [wide / 2 - 48 mm, -20 mm], [-wide / 2 + 32 mm, -88 mm], [wide / 2 - 48 mm, -88 mm]], d: 5 mm)
+  frame wall = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The pump's outlets face the grower.
+  frame pump_seat = place(origin: [0, -deep / 2, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

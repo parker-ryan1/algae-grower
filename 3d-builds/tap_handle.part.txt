@@ -1,0 +1,28 @@
+partdown 3
+part "Tap plug and handle" {
+  use tap = part("air_tap.part")
+  material "Acetal" (density: 1410 kg/m3)
+  color "#e07a3f"
+  made by machine
+  // why: wet air runs back into algae meant for eating, so this is food-grade acetal and never printed resin.
+  // In line with the tube is open, across it is shut.
+  sketch plan on xy(0.2 mm) { outline = slot(from: [0, 0], to: [24 mm, 0], width: 12 mm, end_width: 8 mm) }
+  handle = extrude(plan, 6 mm)
+  soft = fillet(edges(handle.top, handle.sides), 1.5 mm)
+  // why: a close fit with silicone grease seals the plug, so keep its clearance near 0.05 mm.
+  sketch plug_plan on handle.bottom { plug = circle(d: tap.plug_d - 0.05 mm) }
+  plug = extrude(plug_plan, tap.deep + 0.5 mm)
+  sketch groove_half on xz {
+    front_groove = rect(0.8 mm, 1.2 mm, center: [tap.plug_d / 2 - 0.4 mm, -4.5 mm])
+    back_groove = rect(0.8 mm, 1.2 mm, center: [tap.plug_d / 2 - 0.4 mm, 4.5 mm - tap.deep])
+    grooves = front_groove + back_groove
+  }
+  grooves = cut(groove_half, axis: y)
+  sketch port_plan on yz { port = circle(d: 2.6 mm, center: [0, -tap.deep / 2]) }
+  port = cut(port_plan)
+  screw = hole(plug.end, at: [0, 0], thread: "M3", depth: 7 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seal_front = place(origin: [0, 0, -4.5 mm], z: [0, 0, 1])
+  frame seal_back = place(origin: [0, 0, 4.5 mm - tap.deep], z: [0, 0, 1])
+  frame tail = place(origin: [0, 0, -tap.deep - 0.3 mm], z: [0, 0, -1])
+}

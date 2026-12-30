@@ -1,0 +1,27 @@
+partdown 3
+part "Harvest tap" {
+  material "Acetal" (density: 1410 kg/m3)
+  color "#3f5a5a"
+  made by machine
+  // why: wet air runs back into algae meant for eating, so this is food-grade acetal and never printed resin.
+  // Air goes straight up and down. The plug crosses it from front to back.
+  param plug_d = 8 mm in 7.5..9 mm "Plug diameter"
+  let plug_z = 18 mm
+  let deep = 24 mm
+  sketch plan on xy { block = rect(18 mm, deep, corner: 3 mm) }
+  block = extrude(plan, 28 mm)
+  sketch stem_plan on block.top { stem = circle(d: 5 mm) }
+  stem = extrude(stem_plan, 12 mm)
+  root = fillet(edges(block.top, stem, concave), 1 mm)
+  tip_edge = chamfer(edges(stem.top, stem.sides), 0.5 mm)
+  bore = hole(stem.top, at: [0, 0], d: 2.6 mm)
+  socket = hole(block.bottom, at: [0, 0], d: 5.1 mm, depth: 10 mm)
+  sketch groove_half on xz { groove = rect(0.8 mm, 1.2 mm, center: [2.9 mm, 5 mm]) }
+  groove = cut(groove_half, axis: y)
+  plug_bore = hole(block.front, at: [0, plug_z], d: plug_d)
+  soft = chamfer(edges(block.top + block.bottom, block.sides), 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame socket_floor = place(origin: [0, 0, 10 mm], z: [0, 0, 1])
+  frame seal = place(origin: [0, 0, 5 mm], z: [0, 0, 1])
+  frame spindle = place(origin: [0, -deep / 2, plug_z], z: [0, -1, 0], x: [0, 0, 1])
+}

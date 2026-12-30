@@ -1,0 +1,22 @@
+partdown 3
+part "Clear cover" {
+  material "Clear cast acrylic" (density: 1190 kg/m3)
+  color "#e3f4f4"
+  made by machine
+  or made by cnc_router
+  param t = 6 mm in 4..8 mm "Thickness"
+  sketch plan on xy {
+    // why: the slot clears the pipe and also stays open, so gas always has a way out.
+    notch = slot(from: [-60 mm, 110 mm], to: [-60 mm, 53 mm], width: 24 mm)
+    outline = rect(270 mm, 166 mm, corner: 14 mm) - notch
+  }
+  plate = extrude(plan, t)
+  // Drops into the pan, or into the lid while the algae grows.
+  sketch step_plan on plate.bottom {
+    notch = slot(from: [-60 mm, -110 mm], to: [-60 mm, -53 mm], width: 26 mm)
+    outline = rect(230 mm, 127 mm, corner: 8 mm) - notch
+  }
+  step = extrude(step_plan, 3 mm)
+  soft = fillet(edges(plate.top, plate.sides), 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Aquarium light" {
+  material "Aluminum 6063" (density: 2700 kg/m3)
+  color "#2f3336"
+  bought
+  designation "Hygger HG390 24/7-Sub aquarium light, 11 W, {width:mm} x {height:mm} x {t:mm} mm, IP68, dimmable, with its own 12 V adapter and controller"
+  // rough: the maker gives no weight.
+  mass 0.4 kg
+  // why: these come from the maker's table. Measure the real one, without its wire legs, before you print.
+  param width = 260 mm in 220..290 mm "Width"
+  param height = 92 mm in 85..140 mm "Height"
+  param t = 10 mm in 8..14 mm "Thickness"
+  // Stands on its long edge. The lit side faces the liner.
+  sketch plan on xz { outline = rect(width, height, center: [0, height / 2], corner: 4 mm) }
+  panel = extrude(plan, t)
+  sketch window_plan on panel.front { window = rect(width - 24 mm, height - 24 mm, center: [0, height / 2], corner: 3 mm) }
+  window = cut(window_plan, depth: 1 mm)
+  color window.floor "#e9e4f2"
+  // Rows of lamps, only to show which side lights up.
+  sketch lamp_plan on window.floor { lamps = repeat(circle(d: 5 mm), at: grid(center: [0, height / 2], count: [14, 4], step: [16 mm, 16 mm])) }
+  lamps = extrude(lamp_plan, 0.5 mm)
+  color lamps "#ffd9ea"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

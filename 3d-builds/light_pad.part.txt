@@ -1,0 +1,20 @@
+partdown 3
+part "Light pad" {
+  use body = part("body.part")
+  use light = part("light_panel.part")
+  material "Silicone foam" (density: 250 kg/m3)
+  color "#c96f4a"
+  made by cut
+  or made by laser
+  // Wraps one side edge of the light panel and its lower corner. x = 0 is the panel's edge.
+  param tall = 72 mm in 60..74 mm "Height"
+  let foot = body.pad_foot
+  sketch plan on xy { wrap = rect(14 mm, light.t + 2 * body.cushion, center: [-3 mm, 0]) }
+  wrap = extrude(plan, tall)
+  sketch slot_plan on wrap.top { panel = rect(30 mm, light.t, center: [-15 mm, 0]) }
+  slot = cut(slot_plan, depth: tall - foot)
+  // The light's cable leaves through this notch, at the middle of its short end.
+  sketch cable_plan on wrap.top { cable = rect(6 mm, 10 mm, center: [2 mm, 0]) }
+  cable_notch = cut(cable_plan, depth: tall - foot - 38 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

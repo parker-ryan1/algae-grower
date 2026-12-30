@@ -1,0 +1,18 @@
+partdown 3
+part "Screw" {
+  material "304 stainless"
+  color "#b9bfc3"
+  bought
+  designation "Stainless button-head screw, M{d:mm} x {long:mm}"
+  param d = 3 mm in 2.5..4 mm "Thread"
+  param long = 8 mm in 6..16 mm "Length"
+  // z = 0 is under the head. The shank points down.
+  sketch head_plan on xy { head = circle(d: 1.9 * d) }
+  head = extrude(head_plan, 0.55 * d)
+  soft = fillet(edges(head.top, head.sides), 0.35 * d)
+  sketch shank_plan on head.bottom { shank = circle(d: d) }
+  shank = extrude(shank_plan, long)
+  sketch key_plan on head.top { key = ngon(6, across: 0.62 * d) }
+  key = cut(key_plan, depth: 0.32 * d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

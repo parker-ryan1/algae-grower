@@ -1,0 +1,26 @@
+partdown 3
+part "Food dryer" {
+  material "ABS"
+  color "#f1f0ea"
+  bought
+  designation "Food dehydrator, safety certified (UL or ETL mark), with an overheat cutoff, an automatic shut-off timer and a thermostat that holds 60 to 70 °C, 4 trays, with solid tray liners"
+  mass 2.6 kg
+  sketch half on xz { half = polygon([[0, 6 mm], [140 mm, 6 mm], [150 mm, 16 mm], [150 mm, 72 mm], [146 mm, 78 mm], [0, 78 mm]]) }
+  base = revolve(half, axis: y)
+  // Four stacked trays and a domed lid.
+  sketch stack on xz {
+    trays = repeat(rect(149 mm, 26 mm, center: [74.5 mm, 93 mm], corner: [0, 5 mm, 5 mm, 0]), at: row(from: [0, 0], to: [0, 84 mm], count: 4))
+    necks = rect(143 mm, 118 mm, center: [71.5 mm, 135 mm])
+    dome = path([0, 190 mm], line([146 mm, 190 mm]), line([146 mm, 198 mm]), arc([0, 218 mm], radius: 540 mm, way: ccw))
+    outline = trays + necks + dome
+  }
+  trays = revolve(stack, axis: y)
+  sketch dial_plan on xz(140 mm) { dial = circle(d: 34 mm, center: [0, 42 mm]) }
+  dial = extrude(dial_plan, 20 mm)
+  sketch mark_plan on dial.end { mark = rect(3 mm, 14 mm, center: [0, 49 mm]) }
+  mark = cut(mark_plan, depth: 1 mm)
+  color dial "#e07a3f"
+  sketch feet_plan on base.bottom { feet = spin(circle(d: 18 mm, center: [110 mm, 0]), count: 4) }
+  feet = extrude(feet_plan, 6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Jar lid" {
+  material "304 stainless"
+  color "#e07a3f"
+  bought
+  designation ""
+  sketch plan on xy { disc = circle(d: 64 mm) }
+  lid = extrude(plan, 12 mm)
+  soft = fillet(edges(lid.top, lid.sides), 2 mm)
+  sketch inner_plan on lid.bottom { inner = circle(d: 57 mm) }
+  inner = cut(inner_plan, depth: 10 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

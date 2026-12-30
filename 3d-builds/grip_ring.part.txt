@@ -1,0 +1,10 @@
+partdown 3
+part "Tube ring" {
+  material "Platinum silicone" (density: 1150 kg/m3)
+  color "#d9dde0"
+  bought
+  designation "Food-grade silicone grip ring, 12 mm OD x 6 mm ID x 6 mm"
+  sketch plan on xy { ring = circle(d: 12 mm) - circle(d: 6 mm) }
+  ring = extrude(plan, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

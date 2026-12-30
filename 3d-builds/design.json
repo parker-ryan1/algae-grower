@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T07:35:39Z"
+ },
+ "title": "One-piece algae grower",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Grow, strain, dry and grind a batch"
+  },
+  {
+   "title": "Build it",
+   "about": "Print the body, buy the liner, set up"
+  },
+  {
+   "title": "Simulate growth",
+   "about": "Estimate grams of powder per week"
+  },
+  {
+   "title": "Check heating",
+   "about": "Estimate how warm the light keeps it"
+  },
+  {
+   "title": "Plan harvests",
+   "about": "Estimate days until a testable lot"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-26T01:40:51.814Z"}
+}

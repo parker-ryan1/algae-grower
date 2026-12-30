@@ -1,0 +1,24 @@
+partdown 3
+part "Strainer pan" {
+  material "304 stainless"
+  color "#c3c8ca"
+  bought
+  designation "GN 1/4 perforated pan, 40 mm deep, 304 stainless, holes in the bottom and sides (a fab shop can fold one)"
+  param deep = 40 mm in 30..45 mm "Depth"
+  param sheet = 0.8 mm in 0.6..1 mm "Sheet thickness"
+  sketch rim_plan on xy { rim = rect(265 mm, 162 mm, corner: 18 mm) }
+  rim = extrude(rim_plan, 1 mm)
+  sketch body_plan on rim.bottom { body = rect(240 mm, 137 mm, corner: 11 mm) }
+  body = extrude(body_plan, deep)
+  sketch inside_plan on rim.top { inside = rect(240 mm - 2 * sheet, 137 mm - 2 * sheet, corner: 10 mm) }
+  inside = cut(inside_plan, depth: deep + 1 mm - sheet)
+  inner_edge = fillet(edges(inside.floor, inside.walls), 4.2 mm)
+  bottom_edge = fillet(edges(body.end, body.sides), 5 mm)
+  // rough: the hole pattern; a real pan has more and smaller holes.
+  floor_holes = hole(inside.floor, at: grid(center: [0, 0], count: [12, 6], step: [19 mm, 19 mm]), d: 5 mm)
+  // why: these sit above the cloth, so if it clogs the water is meant to run back into the tank.
+  side_holes = hole(body.front, at: grid(center: [0, -13 mm], count: [12, 2], step: [19 mm, 9 mm]), d: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top = place(origin: [0, 0, 1 mm], z: [0, 0, 1])
+  frame floor = place(origin: [0, 0, sheet - deep], z: [0, 0, 1])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Check valve top" {
+  use base = part("check_valve.part")
+  material "Acetal" (density: 1410 kg/m3)
+  color "#5f82a6"
+  made by machine
+  // why: wet air runs back into algae meant for eating, so this is food-grade acetal and never printed resin.
+  sketch flange_plan on xy { flange = circle(d: base.wide) }
+  flange = extrude(flange_plan, 5 mm)
+  // The air hose, or the harvest tap, pushes on here.
+  sketch stem_plan on flange.top { stem = circle(d: 5 mm) }
+  stem = extrude(stem_plan, 12 mm)
+  root = fillet(edges(flange.top, stem, concave), 1 mm)
+  tip_edge = chamfer(edges(stem.top, stem.sides), 0.5 mm)
+  bore = hole(stem.top, at: [0, 0], d: 2.6 mm)
+  screws = hole(flange.top, at: ring(center: [0, 0], d: 18 mm, count: 3), d: 2.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame tip = place(origin: [0, 0, 17 mm], z: [0, 0, 1])
+  frame screw_seats = axis(screws, at: flange.top)
+}
